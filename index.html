@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunil AD | Scientific Spirituality, Consciousness &amp; Books</title>
+  <meta name="description" content="Official bookstore and academic author site of Sunil AD (Sunil Adhikari). Books bridging Vedas, Upanishads, quantum physics, meditation, and young-reader wisdom." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f4ed;
+      --surface: #ffffff;
+      --ink: #14181f;
+      --muted: #525b66;
+      --navy: #14284b;
+      --navy-2: #223f6e;
+      --gold: #b0822d;
+      --gold-soft: #f3ead6;
+      --line: #e2dbd0;
+      --radius: 10px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    a { color: var(--navy); text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { width: min(92%, var(--max)); margin: 0 auto; }
+
+    /* Top bar */
+    .announce {
+      background: var(--navy);
+      color: #f6efe0;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+    }
+    .announce a { color: #f4cf7a; font-weight: 600; text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(247, 244, 237, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.82rem 1.45rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-2); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #946b20; }
+    .btn-ghost { background: transparent; border-color: var(--navy); color: var(--navy); }
+    .btn-ghost:hover { background: var(--navy); color: #fff; }
+    .btn-sm { padding: 0.55rem 0.95rem; font-size: 0.84rem; }
+
+    /* Hero */
+    .hero {
+      padding: 4.2rem 0 3.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.8rem;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+    }
+    .hero h1 { font-size: clamp(2.6rem, 5vw, 4.1rem); margin-bottom: 1rem; }
+    .hero p { font-size: 1.06rem; color: var(--muted); max-width: 56ch; margin-bottom: 1.75rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+    .hero-shelf {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.35rem;
+      box-shadow: 0 18px 40px rgba(20, 40, 75, 0.08);
+    }
+    .shelf-covers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .shelf-covers img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .shelf-covers .wrap-cover { object-position: 86% center; }
+    .shelf-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .shelf-meta strong { color: var(--navy); }
+
+    /* Sections */
+    section { padding: 4.2rem 0; }
+    .sec-head {
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+    .sec-head h2 { font-size: clamp(2.1rem, 3.6vw, 2.9rem); margin-bottom: 0.55rem; }
+    .sec-head p { color: var(--muted); }
+
+    /* Value strip */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .pillar h3 { font-size: 1.45rem; color: var(--navy); margin-bottom: 0.45rem; }
+    .pillar p { font-size: 0.93rem; color: var(--muted); }
+
+    /* Flagship Bundle */
+    .bundle {
+      background: linear-gradient(135deg, var(--navy) 0%, #0e1b33 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 2.6rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .bundle h2, .bundle h3 { color: #fff; }
+    .bundle p { color: #d6dfed; margin: 0.7rem 0 1.25rem; }
+    .bundle-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.4rem;
+    }
+    .bundle-tags span {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #f6d893;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .bundle-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .bundle-pair img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .bundle-pair .wrap-cover { object-position: 86% center; }
+
+    /* Catalog */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-bottom: 2.2rem;
+    }
+    .chip {
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active, .chip:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(20, 40, 75, 0.08);
+    }
+    .cover-btn {
+      padding: 0;
+      border: 0;
+      background: #efeae0;
+      cursor: pointer;
+      position: relative;
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+    }
+    .cover-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cover-btn img.wrap-cover { object-position: 86% center; }
+    .cover-pill {
+      position: absolute;
+      right: 0.6rem;
+      bottom: 0.6rem;
+      background: rgba(20, 24, 31, 0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+    }
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .card-body h3 { font-size: 1.38rem; margin-bottom: 0.4rem; }
+    .card-body p { font-size: 0.88rem; color: var(--muted); flex: 1; margin-bottom: 1rem; }
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      border-top: 1px solid var(--line);
+      padding-top: 0.85rem;
+    }
+    .card-actions .btn { flex: 1; }
+
+    /* Reading Paths */
+    .paths {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+    .path {
+      background: var(--gold-soft);
+      border: 1px solid #dfd1b3;
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .path span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--navy);
+    }
+    .path h3 { font-size: 1.5rem; margin: 0.35rem 0 0.5rem; }
+    .path p { font-size: 0.92rem; color: var(--muted); }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.2rem;
+      align-items: start;
+    }
+    .about-grid p { color: var(--muted); margin-bottom: 1rem; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .panel h3 { font-size: 1.5rem; margin-bottom: 0.85rem; color: var(--navy); }
+    .panel ul { list-style: none; }
+    .panel li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    .panel li:last-child { border-bottom: none; }
+
+    /* Lead Magnet */
+    .lead {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 2.3rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .lead-form { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .lead-form input {
+      flex: 1 1 220px;
+      padding: 0.82rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: var(--bg);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1rem;
+    }
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+    .contact-box h4 { font-size: 1.25rem; margin-bottom: 0.25rem; }
+    .contact-box p, .contact-box a { font-size: 0.9rem; color: var(--muted); word-break: break-word; }
+    .contact-box a:hover { color: var(--navy); text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.8rem 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    dialog {
+      margin: auto;
+      width: min(94vw, 860px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.25rem;
+      background: var(--surface);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    dialog::backdrop { background: rgba(10, 14, 22, 0.72); }
+    .dlg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .dlg-top h3 { font-size: 1.5rem; }
+    dialog img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #11151c;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .bundle, .about-grid, .lead { grid-template-columns: 1fr; }
+      .pillars, .paths, .contact-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 580px) {
+      .pillars, .paths, .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announce">
+    New &amp; Featured: <strong>Anahatnaad</strong> &amp; <strong>Who Notices the Thought</strong> —
+    <a href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2" target="_blank" rel="noopener">Shop All Titles on Amazon</a>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo">Sunil <span>AD</span></a>
+      <ul class="nav-links">
+        <li><a href="#catalog">Books (13)</a></li>
+        <li><a href="#paths">Reading Paths</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#videos">YouTube</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2" target="_blank" rel="noopener" class="btn btn-navy btn-sm">Amazon Store</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Physics &bull; Vedas &amp; Upanishads &bull; Consciousness</span>
+        <h1>Scientific Spirituality Built for Curious Minds</h1>
+        <p>
+          Books by <strong>Sunil AD</strong> (Sunil Adhikari) connecting meditation, quantum ideas, inner perception, and timeless stories—from deep contemplative guides to illustrated books for families.
+        </p>
+        <div class="cta-row">
+          <a href="#catalog" class="btn btn-navy">Explore All 13 Covers</a>
+          <a href="#gift" class="btn btn-gold">Get Free Study Notes</a>
+          <a href="https://www.youtube.com/@MuktiAdhik" target="_blank" rel="noopener" class="btn btn-ghost">Watch @MuktiAdhik</a>
+        </div>
+      </div>
+
+      <div class="hero-shelf">
+        <div class="shelf-covers">
+          <img src="Anahatnaad Revised.jpg" class="wrap-cover" alt="Anahatnaad cover" onclick="openPreview(this.src, 'Anahatnaad (Full Cover)')" />
+          <img src="new (1).jpg" class="wrap-cover" alt="Who Notices the Thought cover" onclick="openPreview(this.src, 'Who Notices the Thought (Full Cover)')" />
+          <img src="Bhagavad gita the best.jpg" class="wrap-cover" alt="Brave Hearts cover" onclick="openPreview(this.src, 'Brave Hearts: Krishna’s Wisdom for Young Hearts (Full Cover)')" />
+        </div>
+        <div class="shelf-meta">
+          <span>Click any cover to inspect full wrap-around</span>
+          <strong>13 Featured Editions</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom: 1.5rem;">
+    <div class="wrap pillars">
+      <div class="pillar">
+        <h3>Research-Backed Framing</h3>
+        <p>Written with a physicist’s lens—linking attention, vibration, and dimensional thought experiments to classical inquiry.</p>
+      </div>
+      <div class="pillar">
+        <h3>Clear Practice &amp; Story</h3>
+        <p>Step-by-step meditation frameworks sit alongside allegorical poetry, sci-fi adventure, and children’s fables.</p>
+      </div>
+      <div class="pillar">
+        <h3>Multi-Generational Shelf</h3>
+        <p>Easy cross-selling for buyers: pair a deep meditation or consciousness title with a Rig Veda or Gita story for kids.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap bundle">
+      <div>
+        <span class="kicker" style="color:#f4cf7a;">High-Conversion Reader Pairing</span>
+        <h2>Start With the Consciousness &amp; Meditation Pair</h2>
+        <p>
+          Readers drawn to <em>Anahatnaad</em> (inner sound &amp; breath) frequently pick up <em>Who Notices the Thought</em> (awareness, quantum &amp; string-theory questions) as their next read.
+        </p>
+        <div class="bundle-tags">
+          <span>Vedas &amp; Upanishads</span>
+          <span>36-Day Trataka Protocol</span>
+          <span>Sci-Fi &amp; Philosophy</span>
+        </div>
+        <div class="cta-row">
+          <a href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2" target="_blank" rel="noopener" class="btn btn-gold">Buy on Amazon Author Store</a>
+          <a href="#catalog" class="btn btn-ghost" style="color:#fff; border-color:rgba(255,255,255,0.45);">Compare All Titles</a>
+        </div>
+      </div>
+      <div class="bundle-pair">
+        <img src="Anahatnaad Revised.jpg" class="wrap-cover" alt="Anahatnaad" onclick="openPreview(this.src, 'Anahatnaad')" />
+        <img src="new (1).jpg" class="wrap-cover" alt="Who Notices the Thought" onclick="openPreview(this.src, 'Who Notices the Thought')" />
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Complete Visual Catalog</span>
+        <h2>Publications by Sunil AD</h2>
+        <p>Filter by reader goal, tap any cover for full-resolution preview, or jump straight to Amazon.</p>
+      </div>
+
+      <div class="filters">
+        <button class="chip active" data-filter="all">All (13)</button>
+        <button class="chip" data-filter="consciousness">Consciousness &amp; Physics</button>
+        <button class="chip" data-filter="meditation">Meditation &amp; Mind</button>
+        <button class="chip" data-filter="kids">Children &amp; Family</button>
+        <button class="chip" data-filter="fiction">Sci-Fi &amp; Poetry</button>
+      </div>
+
+      <div class="grid" id="bookGrid">
+        <!-- 1 -->
+        <article class="card" data-cat="consciousness">
+          <button class="cover-btn" onclick="openPreview('Anahatnaad Revised.jpg', 'Anahatnaad — Full Wrap Cover')">
+            <img src="Anahatnaad Revised.jpg" class="wrap-cover" alt="Anahatnaad" />
+            <span class="cover-pill">Wrap Cover</span>
+          </button>
+          <div class="card-body">
+            <div class="cat">Meditation &bull; Vedas</div>
+            <h3>Anahatnaad</h3>
+            <p>The most scientific way to meditate on inner sound—grounded in Vedas, Upanishads, physics, and lived practice.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('Anahatnaad Revised.jpg', 'Anahatnaad — Full Wrap Cover')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card" data-cat="consciousness">
+          <button class="cover-btn" onclick="openPreview('new (1).jpg', 'Who Notices the Thought — Full Wrap Cover')">
+            <img src="new (1).jpg" class="wrap-cover" alt="Who Notices the Thought" />
+            <span class="cover-pill">Wrap Cover</span>
+          </button>
+          <div class="card-body">
+            <div class="cat">Consciousness &bull; Physics</div>
+            <h3>Who Notices the Thought</h3>
+            <p>Explores awareness, free will, Upanishadic inquiry, quantum theory, and higher-dimensional hypotheses.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('new (1).jpg', 'Who Notices the Thought — Full Wrap Cover')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card" data-cat="consciousness">
+          <button class="cover-btn" onclick="openPreview('new.jpg', 'Wake Up! They Control Us from Other Dimensions — Full Wrap Cover')">
+            <img src="new.jpg" class="wrap-cover" alt="Wake Up! They Control Us from Other Dimensions" />
+            <span class="cover-pill">Wrap Cover</span>
+          </button>
+          <div class="card-body">
+            <div class="cat">Thought Experiments</div>
+            <h3>Wake Up! They Control Us from Other Dimensions</h3>
+            <p>Scientific analysis of myths, religions, time, and origin theories through provocative thought experiments.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('new.jpg', 'Wake Up! They Control Us from Other Dimensions — Full Wrap Cover')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card" data-cat="meditation">
+          <button class="cover-btn" onclick="openPreview('bookcover screenshot.jpg', 'Mathematics of Flame Trataka')">
+            <img src="bookcover screenshot.jpg" alt="Mathematics of Flame Trataka" />
+          </button>
+          <div class="card-body">
+            <div class="cat">36-Day Protocol</div>
+            <h3>Mathematics of Flame Trataka</h3>
+            <p>Step-by-step gaze meditation guide modeling attention, stimulus, and mental steadiness.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('bookcover screenshot.jpg', 'Mathematics of Flame Trataka')">Zoom</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card" data-cat="meditation">
+          <button class="cover-btn" onclick="openPreview('Ebook conver.jpg', 'A Mental Metamorphosis of Mind')">
+            <img src="Ebook conver.jpg" alt="A Mental Metamorphosis of Mind" />
+          </button>
+          <div class="card-body">
+            <div class="cat">Mindset &bull; Yogic</div>
+            <h3>A Mental Metamorphosis of Mind</h3>
+            <p>Yogic and reflective framework focused on inner sovereignty, clarity, and intentional transformation.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('Ebook conver.jpg', 'A Mental Metamorphosis of Mind')">Zoom</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card" data-cat="meditation">
+          <button class="cover-btn" onclick="openPreview('cover ebook.jpg', 'Transmutation of Thought & Influencing the Reality')">
+            <img src="cover ebook.jpg" alt="Transmutation of Thought & Influencing the Reality" />
+          </button>
+          <div class="card-body">
+            <div class="cat">Science &bull; Thought</div>
+            <h3>Transmutation of Thought &amp; Influencing the Reality</h3>
+            <p>Explores cognitive reframing alongside metaphors from physics and human decision-making.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('cover ebook.jpg', 'Transmutation of Thought & Influencing the Reality')">Zoom</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card" data-cat="kids">
+          <button class="cover-btn" onclick="openPreview('Bhagavad gita the best.jpg', 'Brave Hearts: Krishna’s Wisdom for Young Hearts — Full Wrap Cover')">
+            <img src="Bhagavad gita the best.jpg" class="wrap-cover" alt="Brave Hearts" />
+            <span class="cover-pill">Wrap Cover</span>
+          </button>
+          <div class="card-body">
+            <div class="cat">Children &bull; Gita</div>
+            <h3>Brave Hearts: Krishna’s Wisdom for Young Hearts</h3>
+            <p>Chapter-by-chapter children’s journey through the Bhagavad Gita with Leo, Maya, and Grandpa Dev.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('Bhagavad gita the best.jpg', 'Brave Hearts: Krishna’s Wisdom for Young Hearts — Full Wrap Cover')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card" data-cat="kids">
+          <button class="cover-btn" onclick="openPreview('123.jpg', 'Ancient Songs for Young Hearts — Full Wrap Cover')">
+            <img src="123.jpg" class="wrap-cover" alt="Ancient Songs for Young Hearts" />
+            <span class="cover-pill">Wrap Cover</span>
+          </button>
+          <div class="card-body">
+            <div class="cat">Family &bull; Rig Veda</div>
+            <h3>Ancient Songs for Young Hearts</h3>
+            <p>Mira and Dev follow a golden firefly through the ten books of the Rig Veda with Grandma.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('123.jpg', 'Ancient Songs for Young Hearts — Full Wrap Cover')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="card" data-cat="kids">
+          <button class="cover-btn" onclick="openPreview('cover-review.jpg', 'The Firefly and the Torn Map — Full Wrap Cover')">
+            <img src="cover-review.jpg" class="wrap-cover" alt="The Firefly and the Torn Map" />
+            <span class="cover-pill">Wrap Cover</span>
+          </button>
+          <div class="card-body">
+            <div class="cat">Myth &bull; Rig Veda</div>
+            <h3>The Firefly and the Torn Map</h3>
+            <p>An illustrated Rig Veda quest featuring sacred fire, Indra, and hymns for young listeners.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('cover-review.jpg', 'The Firefly and the Torn Map — Full Wrap Cover')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article class="card" data-cat="kids">
+          <button class="cover-btn" onclick="openPreview('369.jpg', 'Sam, a Little Meditator & Lily, a Truthful Girl')">
+            <img src="369.jpg" alt="Sam, a Little Meditator & Lily, a Truthful Girl" />
+          </button>
+          <div class="card-body">
+            <div class="cat">Character &bull; Kids</div>
+            <h3>Sam, a Little Meditator &amp; Lily, a Truthful Girl</h3>
+            <p>Gentle character stories introducing stillness, honesty, and everyday mindfulness to children.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('369.jpg', 'Sam, a Little Meditator & Lily, a Truthful Girl')">Zoom</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11 -->
+        <article class="card" data-cat="kids">
+          <button class="cover-btn" onclick="openPreview('Freddy.jpg', 'Freddy The Frog: A Journey of His Enlightenment')">
+            <img src="Freddy.jpg" alt="Freddy The Frog" />
+          </button>
+          <div class="card-body">
+            <div class="cat">Fable &bull; Kids</div>
+            <h3>Freddy The Frog</h3>
+            <p>A lighthearted pond-side fable introducing calm awareness and curiosity to young readers.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('Freddy.jpg', 'Freddy The Frog: A Journey of His Enlightenment')">Zoom</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12 -->
+        <article class="card" data-cat="fiction">
+          <button class="cover-btn" onclick="openPreview('Ak.jpg', 'Arkainist: A Boy from the Sun — Full Wrap Cover')">
+            <img src="Ak.jpg" class="wrap-cover" alt="Arkainist: A Boy from the Sun" />
+            <span class="cover-pill">Wrap Cover</span>
+          </button>
+          <div class="card-body">
+            <div class="cat">Sci-Fi Novel</div>
+            <h3>Arkainist: A Boy from the Sun</h3>
+            <p>A solar-origin sci-fi novel blending survival, island lore, courage, and cosmic stakes.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('Ak.jpg', 'Arkainist: A Boy from the Sun — Full Wrap Cover')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13 -->
+        <article class="card" data-cat="fiction">
+          <button class="cover-btn" onclick="openPreview('a.png', 'A Frog That Got Enlightened')">
+            <img src="a.png" alt="A Frog That Got Enlightened" />
+          </button>
+          <div class="card-body">
+            <div class="cat">Poetry &bull; 50+ Poems</div>
+            <h3>A Frog That Got Enlightened</h3>
+            <p>Over 50 spiritual and reflective poems crafted for quiet mornings and philosophical resets.</p>
+            <div class="card-actions">
+              <a class="btn btn-navy btn-sm" target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Amazon</a>
+              <button class="btn btn-ghost btn-sm" onclick="openPreview('a.png', 'A Frog That Got Enlightened')">Zoom</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="paths" style="background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Guided Discovery</span>
+        <h2>Where Should a New Reader Start?</h2>
+        <p>Matching visitors to the right book lowers bounce rates and increases multi-book Amazon carts.</p>
+      </div>
+      <div class="paths">
+        <div class="path">
+          <span>Path 01 &bull; Seekers</span>
+          <h3>Meditation &amp; Inner Sound</h3>
+          <p>Start with <em>Anahatnaad</em>, then add <em>Mathematics of Flame Trataka</em> for a structured daily practice.</p>
+        </div>
+        <div class="path">
+          <span>Path 02 &bull; Thinkers</span>
+          <h3>Physics &amp; Consciousness</h3>
+          <p>Dive into <em>Who Notices the Thought</em> and <em>Wake Up! They Control Us from Other Dimensions</em>.</p>
+        </div>
+        <div class="path">
+          <span>Path 03 &bull; Families</span>
+          <h3>Values &amp; Mythology</h3>
+          <p>Gift <em>Brave Hearts</em> alongside <em>Ancient Songs for Young Hearts</em> or <em>The Firefly and the Torn Map</em>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <span class="kicker">About the Author</span>
+        <h2>Sunil Adhikari (Sunil AD)</h2>
+        <p>
+          Sunil AD is a physicist, U.S. Army veteran, and author whose writing examines consciousness, meditation, and speculative fiction alongside classical Indian and Western philosophy.
+        </p>
+        <p>
+          In his academic life, he pursues doctoral research in Physics and Materials Science (nanomaterials, biosensors, and spectroscopy) after earning B.S. and M.S. degrees in Physics—bringing analytical rigor to every manuscript.
+        </p>
+        <div class="cta-row" id="videos">
+          <a href="https://www.youtube.com/@MuktiAdhik" target="_blank" rel="noopener" class="btn btn-navy">Visit @MuktiAdhik on YouTube</a>
+          <a href="mailto:theonlyfirststep@gmail.com" class="btn btn-ghost">Speaking &amp; Press Inquiries</a>
+        </div>
+      </div>
+      <aside class="panel">
+        <h3>Author Credentials</h3>
+        <ul>
+          <li><strong>Research Background:</strong> Ph.D. Candidate, Physics &amp; Materials Science; B.S. &amp; M.S. in Physics</li>
+          <li><strong>Service:</strong> U.S. Army Veteran</li>
+          <li><strong>Catalog:</strong> 27+ full-length books &amp; 206+ low-content editions</li>
+          <li><strong>Base:</strong> Chesapeake, Virginia, USA</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="gift">
+    <div class="wrap lead">
+      <div>
+        <span class="kicker">Reader Retention Engine</span>
+        <h2>Turn Visitors Into Repeat Buyers</h2>
+        <p style="color:var(--muted);">
+          Offer a short meditation checklist or reading guide in exchange for email signups so every launch and Kindle countdown reaches warm readers.
+        </p>
+      </div>
+      <form class="lead-form" onsubmit="event.preventDefault(); document.getElementById('formNote').textContent='Saved locally—connect this action URL to Formspree, Buttondown, or Substack to collect real emails.';">
+        <input type="email" required placeholder="you@example.com" aria-label="Email address" />
+        <button type="submit" class="btn btn-gold">Send Guide</button>
+        <p id="formNote" style="width:100%; font-size:0.82rem; color:var(--muted);"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top: 1.5rem;">
+    <div class="wrap contact-grid">
+      <div class="contact-box">
+        <h4>Amazon Storefront</h4>
+        <p><a target="_blank" rel="noopener" href="https://www.amazon.com/stores/Sunil-Ad/author/B09JZ19HKR?ref=sr_ntt_srch_lnk_1&qid=1797990323&sr=8-1&shoppingPortalEnabled=true&ccs_id=cdb423e4-37f7-4ee7-99cc-7b44b15d68b2">Sunil AD Author Page</a></p>
+      </div>
+      <div class="contact-box">
+        <h4>YouTube</h4>
+        <p><a target="_blank" rel="noopener" href="https://www.youtube.com/@MuktiAdhik">youtube.com/@MuktiAdhik</a></p>
+      </div>
+      <div class="contact-box">
+        <h4>Email</h4>
+        <p><a href="mailto:theonlyfirststep@gmail.com">theonlyfirststep@gmail.com</a></p>
+      </div>
+      <div class="contact-box">
+        <h4>Location</h4>
+        <p>Chesapeake, Virginia, USA</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">&copy; 2026 Sunil AD (Sunil Adhikari). All rights reserved.</div>
+  </footer>
+
+  <dialog id="previewDialog">
+    <div class="dlg-top">
+      <h3 id="dlgTitle">Cover Preview</h3>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('previewDialog').close()">Close</button>
+    </div>
+    <img id="dlgImg" src="" alt="Book cover preview" />
+  </dialog>
+
+  <script>
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('#bookGrid .card');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const f = chip.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (f === 'all' || card.dataset.cat === f) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    function openPreview(src, title) {
+      document.getElementById('dlgImg').src = src;
+      document.getElementById('dlgTitle').textContent = title;
+      document.getElementById('previewDialog').showModal();
+    }
+  </script>
+</body>
+</html>
